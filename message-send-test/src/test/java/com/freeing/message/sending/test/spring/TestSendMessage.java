@@ -3,6 +3,7 @@ package com.freeing.message.sending.test.spring;
 import com.freeing.message.sending.core.InAppTarget;
 import com.freeing.message.sending.core.MailTarget;
 import com.freeing.message.sending.core.MessageSendService;
+import com.freeing.message.sending.core.PushTarget;
 import com.freeing.message.sending.core.constants.SendChannel;
 import com.freeing.message.sending.core.manager.MessageSendManager;
 import com.freeing.message.sending.test.inapp.bean.TransInfo;
@@ -18,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 
 @SpringBootTest
-public class TestStarter {
+public class TestSendMessage {
 
     @Autowired private MessageSendService messageSendService;
 
@@ -85,5 +86,22 @@ public class TestStarter {
                 .putAttr("k2", "v2")
                 .syncSend();
         System.out.println(messageSendService);
+    }
+
+    @Test
+    public void testFirebase() {
+        String token =
+                "f0Zi9_KTFqUwixhv-c3aYh:APA91bH4eiRbcpO0Z2AD-LSC6UMkP6L838DDtKiBH6-BhKqTvTxo5xHQ5e7xuGyysM9dPV6iroQNZ9NCMzlVPpKFYDG6K0SxypJYfvK7dJCMsG0qIKpwRuA";
+        messageSendService
+                .of("Send Firebase Message", "This is test firebase message")
+                .channel(SendChannel.PUSH)
+                .addTarget(
+                        new PushTarget()
+                                .addToken(token)
+                                .setData(Map.of("data1", "value1", "data2", "value2")))
+                .putAttr("k1", "v1")
+                .putAttr("k2", "v2")
+                .syncSend();
+        System.out.println("-------- END ---------");
     }
 }

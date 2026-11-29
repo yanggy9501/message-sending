@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>FCM Token 获取测试</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        #token { word-break: break-all; background: #f4f4f4; padding: 10px; border-radius: 4px; margin-top: 10px; }
+        button { padding: 10px 20px; cursor: pointer; background: #4CAF50; color: white; border: none; border-radius: 4px; }
+        button:hover { background: #45a049; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+
+<h2>Firebase Web 推送 Token 获取(必须http访问)</h2>
+<button id="getTokenBtn">点击获取 Token</button>
+<p>生成的 Token 将显示在下方（请复制到你的 Java 后端进行测试）：</p>
+<div id="token">尚未获取</div>
+
+<!-- 引入 Firebase 兼容版 SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-messaging-compat.js"></script>
+
+<script>
+    // TODO 1. ★★★ 必须填写：你的 Firebase 配置 ★★★
+    const firebaseConfig = {
+        apiKey: "AIzaSyA8EM5dJqs_UWavyosLBIW7W0tLdnTWI6w",
+        authDomain: "message-a9706.firebaseapp.com",
+        projectId: "message-a9706",
+        storageBucket: "message-a9706.firebasestorage.app",
+        messagingSenderId: "1064381354244",
+        appId: "1:1064381354244:android:15954a2041b632dba24051"
+    };
+
+    // TODO 2. ★★★ 必须填写：去 Firebase 控制台 -> 项目设置 -> Cloud Messaging -> Web 推送证书 -> 生成密钥对 ★★★
+    const VAPID_PUBLIC_KEY = "";
+
+    // 初始化 Firebase
+    firebase.initializeApp(firebaseConfig);
+    const messaging = firebase.messaging();
+
+    // 点击按钮获取 Token
+    document.getElementById('getTokenBtn').addEventListener('click', async () => {
+        if (VAPID_PUBLIC_KEY.indexOf("粘贴") !== -1) {
+            alert("请先在代码中填写 VAPID_PUBLIC_KEY！");
+            return;
+        }
+
+        try {
+            // 步骤 A: 【核心修复】使用 navigator.serviceWorker.ready 确保 SW 已完全激活
+            // 这会等待 SW 注册、安装并激活完毕后才继续执行
+            const registration = await navigator.serviceWorker.ready;
+            console.log('Service Worker 已就绪，scope:', registration.scope);
+
+            // 步骤 B: 请求通知权限
+            const permission = await Notification.requestPermission();
+            if (permission !== 'granted') {
+                alert('用户拒绝了通知权限，无法获取 Token！');
+                return;
+            }
+
+            // 步骤 C: 获取 Token，并传入已就绪的 serviceWorkerRegistration
+            const token = await messaging.getToken({
+                vapidKey: VAPID_PUBLIC_KEY,
+                serviceWorkerRegistration: registration
+            });
+
+            // 显示 Token
+            document.getElementById('token').innerText = token;
+            console.log("FCM Registration Token:", token);
+
+        } catch (error) {
+            console.error("获取 Token 失败:", error);
+            document.getElementById('token').innerHTML = '<span class="error">获取失败: ' + error.message + '</span>';
+            alert("获取失败，请查看控制台报错。");
+        }
+    });
+</script>
+</body>
+</html>

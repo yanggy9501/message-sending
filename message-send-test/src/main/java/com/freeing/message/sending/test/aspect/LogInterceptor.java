@@ -5,9 +5,12 @@ import com.freeing.message.sending.core.SendMessage;
 import com.freeing.message.sending.core.aspect.MessageSeedAspectChain;
 import com.freeing.message.sending.core.aspect.MessageSendAspect;
 
+import org.springframework.stereotype.Component;
+
 import java.util.Map;
 
-public class LogIntercptor implements MessageSendAspect {
+@Component
+public class LogInterceptor implements MessageSendAspect {
     @Override
     public void sendAround(
             MessageSeedAspectChain chain,
