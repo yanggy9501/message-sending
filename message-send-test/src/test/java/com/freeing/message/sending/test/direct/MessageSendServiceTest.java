@@ -15,7 +15,7 @@ import com.freeing.message.sending.core.loadbalancer.RandomLoadBalancer;
 import com.freeing.message.sending.core.manager.MessageSendManager;
 import com.freeing.message.sending.platform.mail.DefaultMailMessageSend;
 import com.freeing.message.sending.platform.mail.MailConfig;
-import com.freeing.message.sending.test.aspect.LogIntercptor;
+import com.freeing.message.sending.test.aspect.LogInterceptor;
 import com.freeing.message.sending.test.inapp.InAppMessageSend;
 import com.freeing.message.sending.test.inapp.bean.TransInfo;
 
@@ -75,7 +75,7 @@ public class MessageSendServiceTest {
                 new LocalTemplateLoader("src/test/local-template");
         LoadBalancer loadBalancer = new RandomLoadBalancer();
         List<MessageSendAspect> aspectList = new ArrayList<>();
-        aspectList.add(new LogIntercptor());
+        aspectList.add(new LogInterceptor());
         MessageSendService sendService =
                 new MessageSendService(
                         messageSendManager,

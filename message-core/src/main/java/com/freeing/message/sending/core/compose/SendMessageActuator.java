@@ -158,8 +158,11 @@ public class SendMessageActuator {
                     pushMessage.setImageUrl(pushTarget.getImageUrl());
                     pushMessage.setClickAction(pushTarget.getClickAction());
                     pushMessage.setData(pushTarget.getData());
+                    pushMessage.setSendTo(pushTarget.getTokens());
+                    break;
                 }
             }
+            return pushMessage;
         } else if (channel == SendChannel.SMS) {
 
         }

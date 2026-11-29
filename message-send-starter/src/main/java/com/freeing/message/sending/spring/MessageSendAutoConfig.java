@@ -124,7 +124,7 @@ public class MessageSendAutoConfig {
         if (CollectionUtil.isNotEmpty(messageSends)) {
             messageSends.forEach(messageSendManager::register);
         }
-        List<? extends SendMessageProperties.FirebaseConfig> firebaseList =
+        List<SendMessageProperties.FirebaseConfig> firebaseList =
                 sendMessageProperties.getFirebase();
         if (CollectionUtil.isNotEmpty(firebaseList)) {
             for (SendMessageProperties.FirebaseConfig config : firebaseList) {
@@ -140,7 +140,7 @@ public class MessageSendAutoConfig {
             }
         }
 
-        List<? extends SendMessageProperties.MailConfig> mail = sendMessageProperties.getMail();
+        List<SendMessageProperties.MailConfig> mail = sendMessageProperties.getMail();
         if (CollectionUtil.isNotEmpty(mail)) {
             for (SendMessageProperties.MailConfig config : mail) {
                 MailConfig mailConfig = new MailConfig();

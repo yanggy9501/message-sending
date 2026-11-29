@@ -38,7 +38,7 @@ public class DefaultFirebaseMessageSend implements MessageSend<PushMessage> {
         }
         if (privateKey.startsWith(FirebaseConfig.PREFIX_CLASSPATH)) {
             String classpath = privateKey.substring(FirebaseConfig.PREFIX_CLASSPATH.length());
-            try (InputStream in = this.getClass().getResourceAsStream(classpath)) {
+            try (InputStream in = this.getClass().getClassLoader().getResourceAsStream(classpath)) {
                 if (in == null) {
                     throw new SendMessageException(
                             "Firebase classpath resource not found: " + classpath);

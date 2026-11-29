@@ -17,3 +17,7 @@ message:
           properties:
             "[mail.smtp.ssl.enable]": true
             "[mail.smtp.protocol]": smtps
+      firebase:
+        - platform: firebase-html-dkjfkd1d
+          projectId: message-a9706
+          privateKey: classpath:firebase/firebase-adminsdk-fbsvc-prikey.json

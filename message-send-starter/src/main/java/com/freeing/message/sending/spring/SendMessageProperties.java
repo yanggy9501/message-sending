@@ -15,7 +15,7 @@ public class SendMessageProperties {
     private List<FirebaseConfig> firebase;
     private InAppConfig inApp;
 
-    public List<? extends MailConfig> getMail() {
+    public List<MailConfig> getMail() {
         return mail;
     }
 
@@ -23,7 +23,7 @@ public class SendMessageProperties {
         this.mail = mail;
     }
 
-    public List<? extends FirebaseConfig> getFirebase() {
+    public List<FirebaseConfig> getFirebase() {
         return firebase;
     }
 
