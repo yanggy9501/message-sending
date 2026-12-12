@@ -1,9 +1,24 @@
+
 message:
   sending:
     template:
+      # 默认实现的模版加载器，本地路径和类路径
+      local:
+        enable: false
+        path: /data/app/template
       classpath:
         enable: true
         path: template
+      # 默认实现的占位符模版
+      placeholder:
+        open-token: #{
+        close-token: "}"
+      thymeleaf:
+        # thymeleaf 支持的模版类型
+        support-content-type:
+          - html
+          - thymeleaf
+
     channel:
       mail:
         - platform: qq-server-kdfjkjf01
