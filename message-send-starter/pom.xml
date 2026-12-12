@@ -32,6 +32,12 @@
 
         <dependency>
             <groupId>com.freeing</groupId>
+            <artifactId>message-send-platform-aliyunsms</artifactId>
+            <version>${reversion}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.freeing</groupId>
             <artifactId>placeholder-template-render</artifactId>
             <version>${reversion}</version>
         </dependency>

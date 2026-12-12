@@ -17,6 +17,7 @@
         <module>message-send-platform-mail</module>
         <module>message-send-platform-inapp</module>
         <module>message-send-platform-firebase</module>
+        <module>message-send-platform-aliyunsms</module>
     </modules>
 
 </project>

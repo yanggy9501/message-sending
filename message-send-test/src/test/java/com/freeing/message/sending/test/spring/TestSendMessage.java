@@ -1,9 +1,6 @@
 package com.freeing.message.sending.test.spring;
 
-import com.freeing.message.sending.core.InAppTarget;
-import com.freeing.message.sending.core.MailTarget;
-import com.freeing.message.sending.core.MessageSendService;
-import com.freeing.message.sending.core.PushTarget;
+import com.freeing.message.sending.core.*;
 import com.freeing.message.sending.core.constants.SendChannel;
 import com.freeing.message.sending.core.manager.MessageSendManager;
 import com.freeing.message.sending.test.inapp.bean.TransInfo;
@@ -103,5 +100,15 @@ public class TestSendMessage {
                 .putAttr("k2", "v2")
                 .syncSend();
         System.out.println("-------- END ---------");
+    }
+
+    @Test
+    public void testAliSms() {
+        messageSendService
+                .of("sign", "content")
+                .channel(SendChannel.SMS)
+                .addTarget(new SmsTarget().setPhoneNumbers(List.of("13012341234")))
+                .putAttr("k1", "v1")
+                .syncSend();
     }
 }

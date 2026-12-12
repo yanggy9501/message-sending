@@ -11,6 +11,8 @@ import com.freeing.message.sending.core.loadbalancer.LoadBalancer;
 import com.freeing.message.sending.core.loadbalancer.RandomLoadBalancer;
 import com.freeing.message.sending.core.manager.MessageSendManager;
 import com.freeing.message.sending.core.util.CollectionUtil;
+import com.freeing.message.sending.platform.aliyunsms.AliyunSmsConfig;
+import com.freeing.message.sending.platform.aliyunsms.DefaultAliyunSmsMessageSend;
 import com.freeing.message.sending.platform.firebase.DefaultFirebaseMessageSend;
 import com.freeing.message.sending.platform.firebase.FirebaseConfig;
 import com.freeing.message.sending.platform.mail.DefaultMailMessageSend;
@@ -156,6 +158,21 @@ public class MessageSendAutoConfig {
                         .setProperties(config.getProperties());
                 DefaultMailMessageSend mailMessageSend = new DefaultMailMessageSend(mailConfig);
                 messageSendManager.register(mailMessageSend);
+            }
+        }
+
+        List<SendMessageProperties.AliyunSmsConfig> aliyunSms =
+                sendMessageProperties.getAliyunSms();
+        if (CollectionUtil.isNotEmpty(aliyunSms)) {
+            for (SendMessageProperties.AliyunSmsConfig config : aliyunSms) {
+                AliyunSmsConfig aliyunSmsConfig = new AliyunSmsConfig();
+                aliyunSmsConfig
+                        .setPlatform(config.getPlatform())
+                        .setGroup(config.getGroup())
+                        .setEndpoint(config.getEndpoint());
+                DefaultAliyunSmsMessageSend aliyunSmsMessageSend =
+                        new DefaultAliyunSmsMessageSend(aliyunSmsConfig);
+                messageSendManager.register(aliyunSmsMessageSend);
             }
         }
 

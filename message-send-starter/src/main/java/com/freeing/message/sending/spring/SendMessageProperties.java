@@ -13,7 +13,7 @@ import java.util.Map;
 public class SendMessageProperties {
     private List<MailConfig> mail;
     private List<FirebaseConfig> firebase;
-    private InAppConfig inApp;
+    private List<AliyunSmsConfig> aliyunSms;
 
     public List<MailConfig> getMail() {
         return mail;
@@ -31,12 +31,12 @@ public class SendMessageProperties {
         this.firebase = firebase;
     }
 
-    public InAppConfig getInApp() {
-        return inApp;
+    public List<AliyunSmsConfig> getAliyunSms() {
+        return aliyunSms;
     }
 
-    public void setInApp(InAppConfig inApp) {
-        this.inApp = inApp;
+    public void setAliyunSms(List<AliyunSmsConfig> aliyunSms) {
+        this.aliyunSms = aliyunSms;
     }
 
     public static class BaseConfig {
@@ -60,19 +60,6 @@ public class SendMessageProperties {
 
         public void setGroup(String group) {
             this.group = group;
-        }
-    }
-
-    public static class InAppConfig extends BaseConfig {
-        /** 启用 */
-        private boolean enabled;
-
-        public boolean isEnabled() {
-            return enabled;
-        }
-
-        public void setEnabled(boolean enabled) {
-            this.enabled = enabled;
         }
     }
 
@@ -178,6 +165,18 @@ public class SendMessageProperties {
 
         public void setPrivateKey(String privateKey) {
             this.privateKey = privateKey;
+        }
+    }
+
+    public static class AliyunSmsConfig extends BaseConfig {
+        private String endpoint;
+
+        public String getEndpoint() {
+            return endpoint;
+        }
+
+        public void setEndpoint(String endpoint) {
+            this.endpoint = endpoint;
         }
     }
 }

@@ -13,7 +13,7 @@ public abstract class BaseConfig<T extends BaseConfig<?>> {
     /** 发送渠道 */
     public abstract SendChannel getChannel();
 
-    public abstract T getSelf();
+    protected abstract T getSelf();
 
     public String getPlatform() {
         return platform;

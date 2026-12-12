@@ -164,7 +164,15 @@ public class SendMessageActuator {
             }
             return pushMessage;
         } else if (channel == SendChannel.SMS) {
-
+            SmsMessage smsMessage = new SmsMessage();
+            List<Target> targets = pretreatment.getTargets();
+            for (Target target : targets) {
+                if (target instanceof SmsTarget smsTarget) {
+                    smsMessage.setSendTo(smsTarget.getPhoneNumbers());
+                    break;
+                }
+            }
+            return smsMessage;
         }
         throw new SendMessageException("unknown channel: " + pretreatment.getChannels());
     }
@@ -266,6 +274,7 @@ public class SendMessageActuator {
                 ResolvableType.forInstance(messageTemplateLoader).as(MessageTemplateLoader.class);
         ResolvableType specLoaderInGeneric = loaderResolvableType.getGeneric(1);
         Object templateParam = this.pretreatment.getTemplate();
+        // 检查 MessageTemplateLoader#loadTemplate 实现类的方法参数是否与传入的参数类型一致
         ResolvableType inputResolvableType = ResolvableType.forInstance(templateParam);
         if (!specLoaderInGeneric.isAssignableFrom(inputResolvableType)) {
             throw new SendMessageException(
